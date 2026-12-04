@@ -1,0 +1,10 @@
+# Custom 404 page
+ErrorDocument 404 /404.html
+
+# Old single-file page addresses -> new pages
+Redirect 301 /shine-club.html /shine-club/
+Redirect 301 /creator-studio.html /creator-studio/
+Redirect 301 /workshops.html /workshops/
+Redirect 301 /shop.html /shop/
+Redirect 301 /our-story.html /our-story/
+Redirect 301 /contact.html /contact/

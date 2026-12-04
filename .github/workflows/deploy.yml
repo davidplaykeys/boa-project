@@ -1,0 +1,41 @@
+# Builds the Next.js site and puts the finished files on the `deploy` branch.
+# Hostinger (Advanced -> Git) deploys boagarden.com from that branch.
+name: Build and deploy
+
+on:
+  push:
+    branches: [main, nextjs]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deploy
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run build
+        env:
+          # Optional: add a WEB3FORMS_KEY secret in GitHub (Settings -> Secrets -> Actions)
+          NEXT_PUBLIC_WEB3FORMS_KEY: ${{ secrets.WEB3FORMS_KEY }}
+
+      - name: Publish to deploy branch
+        uses: JamesIves/github-pages-deploy-action@v4
+        with:
+          branch: deploy
+          folder: out
+          clean: true
+          commit-message: 'Deploy site from ${{ github.sha }}'

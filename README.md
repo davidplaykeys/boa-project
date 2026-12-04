@@ -1,18 +1,45 @@
 # BOA GARDEN website
 
-Static multi-page website. No build step needed. Live at https://boagarden.com (auto-deployed by Hostinger from `main`).
+Next.js (App Router) + TypeScript, exported as a static site. Live at https://boagarden.com.
 
-## Pages
-| Page | File |
-|---|---|
-| Home (hero, pathways, gallery) | `index.html` |
-| BOA Shine Club | `shine-club.html` |
-| BOA Creator Studio | `creator-studio.html` |
-| Workshops | `workshops.html` |
-| BOA Shop | `shop.html` |
-| Our Story | `our-story.html` |
-| Contact | `contact.html` |
+## How deploys work
+1. Push to `main`.
+2. GitHub Actions (`.github/workflows/deploy.yml`) runs `npm run build` and puts the finished files from `out/` on the `deploy` branch.
+3. Hostinger (hPanel → boagarden.com → Advanced → Git) deploys the `deploy` branch to `public_html`.
 
-Shared files: `css/style.css`, `js/main.js`, `images/`, `favicon.svg`.
+Never edit the `deploy` branch by hand; it is overwritten on every build.
 
-The header and footer are repeated in every page, so a change to the menu or footer must be made in all seven files.
+## Project layout
+```
+app/                  one folder per page (route)
+  page.tsx            Home: hero, pathways, gallery
+  shine-club/         BOA Shine Club
+  creator-studio/     BOA Creator Studio
+  workshops/          Workshops
+  shop/               BOA Shop
+  our-story/          Our Story
+  contact/            Contact
+  layout.tsx          shared header, footer, fonts, SEO defaults
+  globals.css         all styles
+components/
+  Header.tsx          menu (highlights the current page, mobile menu)
+  Footer.tsx          footer + floating WhatsApp button
+  EnquiryForm.tsx     contact form
+  SiteBehaviour.tsx   dropdown closing, "coming soon" links
+  sections/           the content of each page
+lib/
+  site.ts             email, phone, WhatsApp, social links: edit here
+  forms.ts            form sending (Web3Forms, falls back to email app)
+public/               images, favicon, .htaccess
+```
+
+## Local development
+```
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # creates out/
+```
+
+## Contact form
+Set a `WEB3FORMS_KEY` secret in GitHub (Settings → Secrets and variables → Actions) with a free key from https://web3forms.com.
+Without it, the form opens the visitor's email app instead.
