@@ -1,11 +1,18 @@
 # BOA GARDEN website
 
-Static website: `index.html` + `images/`. No build step needed.
+Static multi-page website. No build step needed. Live at https://boagarden.com (auto-deployed by Hostinger from `main`).
 
-## Deploy on Netlify (from GitHub)
-1. Upload everything in this folder to a new GitHub repository (keep `index.html` at the top level).
-2. Netlify → Add new project → Import from GitHub → pick the repo.
-3. Build command: leave empty. Publish directory: `/` (root). Deploy.
+## Pages
+| Page | File |
+|---|---|
+| Home (hero, pathways, gallery) | `index.html` |
+| BOA Shine Club | `shine-club.html` |
+| BOA Creator Studio | `creator-studio.html` |
+| Workshops | `workshops.html` |
+| BOA Shop | `shop.html` |
+| Our Story | `our-story.html` |
+| Contact | `contact.html` |
 
-## Or GitHub Pages
-Repo → Settings → Pages → Source: "Deploy from a branch" → `main` / root → Save.
+Shared files: `css/style.css`, `js/main.js`, `images/`, `favicon.svg`.
+
+The header and footer are repeated in every page, so a change to the menu or footer must be made in all seven files.
